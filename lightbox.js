@@ -3,6 +3,7 @@
   if (!lightbox) return;
   const image = lightbox.querySelector('.lightbox-image');
   const closeButton = lightbox.querySelector('.lightbox-close');
+  const placeholderSrc = image.getAttribute('src');
   let previousFocus = null;
 
   function openLightbox(trigger) {
@@ -18,7 +19,8 @@
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lightbox-open');
-    image.src = '';
+    image.src = placeholderSrc;
+    image.alt = '';
     if (previousFocus) previousFocus.focus();
   }
   document.querySelectorAll('.screenshot-trigger').forEach(trigger => {
