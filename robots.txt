@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juano-c.github.io/Portfolio/sitemap.xml
